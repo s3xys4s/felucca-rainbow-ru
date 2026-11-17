@@ -1,5 +1,11 @@
 # Felucca licensing
 
+Russian fork packaging note: `release/felucca-rainbow-ru.fwsc` is a built package.
+It includes the three unmodified Apache-2.0 SDK components described below.
+References below to files not being in the tree mean separate source-tree files;
+their packaged copies are present in that release binary. The corresponding
+Felucca source and all licence texts are included in this repository.
+
 Felucca is free software, licensed under the GNU General Public License, version 3 only
 (`GPL-3.0-only`, full text in `LICENSE`). That covers the code and its own assets. A few
 bundled or ported parts keep their own licences; they are listed below, and their licence

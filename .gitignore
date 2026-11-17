@@ -5,3 +5,12 @@ __pycache__/
 
 # share-pack videos rendered for posting (kept out of the repository)
 reddit-*.mp4
+
+# Russian release: only this verified firmware is tracked.
+!release/felucca-rainbow-ru.fwsc
+.venv/
+.tools/
+.env
+.env.*
+*.log
+!docs/ru/reports/*.log

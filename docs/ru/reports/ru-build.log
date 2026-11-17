@@ -1,0 +1,29 @@
+kid lang: ru, 172 words, original songs preserved -> <workspace>/work/source/build/gen/kid_lang.c
+size: 816 main-loop functions built for size (19 not in this build; 106 reached from an interrupt and 36 from the drawing kept -Os)
+loader: image 8216 B at 0x1c0a800, bss end 0x1c0f510
+loader: ota.bin 6930 B
+face S: InterTight[wght].ttf@400 12px h15 base12  167 glyphs x 2  data 9485 B + table 2672 B + kern 5016 B (1672 pairs) = 17245 B   digit adv 7.00px
+face M: InterTight[wght].ttf@500 15px h19 base15  167 glyphs x 2  data 11955 B + table 2672 B + kern 5235 B (1745 pairs) = 19934 B   digit adv 9.00px
+face L: InterTight[wght].ttf@600 28px h35 base28  75 glyphs x 1  data 6767 B + table 600 B + kern 714 B (238 pairs) = 8155 B   digit adv 18.00px
+fonts total 45334 B  -> <workspace>/work/source/build/gen/ui_fonts.h
+2 extra bytes in post.stringData array
+2 extra bytes in post.stringData array
+icons: x_oct_up: symbol_pitch_up not in the font yet, using control_arrow_up
+icons: x_oct_dn: symbol_pitch_down not in the font yet, using control_arrow_down
+icons 12px: 105 cells, 4248 B
+icons 16px: 38 cells, 2504 B
+icons 24px: 14 cells, 1368 B
+icons code: 57 B
+icons total 8177 B -> <workspace>/work/source/build/gen/ui_icons.h   (87 legacy names + 36 new)
+keycaps: 27 pills, data 4642 B + table 216 B; knob arcs 584 B = 5442 B -> <workspace>/work/source/build/gen/ui_keycaps.h
+fm6 patches: 8 -> <workspace>/work/source/build/gen/felucca_fm6.h
+generated waves into <workspace>/work/source/build/genwav
+samples: 5 sets, 11 zones, 126244 B ADPCM, SLICE BREAK 44100 samples, SLICE PIANO (shared) 16537 samples (cached)
+kid art: 96 friends and 17 stand-ins, 58291 B of runs (from 139392)
+Russian UI: 710 display strings
+  ok    .ram_text: 916 insns, no calls
+  ok    image 576260 B; RAM .data+.bss 93428 B of 98304; pool 331204 B of 344064
+  ok    register access: hal/ only (src/, loader/ clean)
+app      <workspace>/work/source/build/felucca.bin  576260 B
+loader   <workspace>/work/source/build/loader/ota.bin  6930 B
+package  <workspace>/work/source/build/felucca-ru.fwsc  610086 B, identity FM-1_900, board fm1

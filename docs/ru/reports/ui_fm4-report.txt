@@ -1,0 +1,102 @@
+LINT self-test              spills out of its cell           'SPILL' (8,62)-(37,72) / 'cell' (6,59)-(26,72)
+LINT self-test              overlaps                         'AAAA' (4,31)-(34,40) / 'BBBB' (14,35)-(43,44)
+LINT self-test              ellipsised (not free text)       'WWW…' (4,47)-(56,59)
+LINT self-test              cut by its canvas                'СРЕЗ' (44,61)-(81,74)
+LINT self-test              touches a divider                'RULE' (10,115)-(38,125) / 'divider' (0,120)-(240,121)
+(self-test: 8 findings above are expected)
+
+free   GREY/message           ellipsised 'ЗАГРУЖЕНО 07 A VERY LO…'
+free   GREY/drum              ellipsised 'УДАРНАЯ У…'
+free   GREY/mixer             ellipsised 'КИСЛ…'
+free   GREY/mixer             ellipsised 'ИМП С…'
+free   GREY/mixer             ellipsised 'КИСЛО…'
+free   GREY/env_dest          ellipsised '…'
+free   GREY/chord_kit         ellipsised 'УДАРНАЯ…'
+free   GREY/name_playing      ellipsised 'ОСТАНОВИ ДЛЯ СОХРАНЕ…'
+free   GREY/auto_list         ellipsised 'К…'
+free   GREY/auto_list_drum    ellipsised 'У…'
+free   GREY/mock_mixer        ellipsised 'УДАР…'
+STYLE LINE (every palette): 0 lint findings
+free   LARGE ANALOG/LFO       ellipsised 'ПИЛА СОЛИ…'
+free   LARGE ANALOG/LFO DEST  ellipsised 'ПИ…'
+free   LARGE ANALOG/MOD       ellipsised 'ПИЛА СОЛ…'
+free   LARGE ANALOG/SLICER    ellipsised 'ПИЛА СО…'
+free   LARGE ANALOG/TOOLS     ellipsised 'ПИЛА С…'
+free   LARGE ANALOG/MIXER     ellipsised 'ПИЛА…'
+free   LARGE ANALOG/AUTO LIST ellipsised 'П…'
+free   LARGE DIGITAL/ENV DEST ellipsised 'E.…'
+free   LARGE DIGITAL/LFO DEST ellipsised 'E.ПИА…'
+free   LARGE DIGITAL/AUTO LIST ellipsised 'E.ПИ…'
+free   LARGE PHASE/ENV DEST   ellipsised 'ТР…'
+free   LARGE LOFI/ENV DEST    ellipsised 'И…'
+free   LARGE LOFI/LFO DEST    ellipsised 'ИМП…'
+free   LARGE LOFI/SYSTEM      ellipsised 'ИМП СОЛИ…'
+free   LARGE LOFI/TOOLS       ellipsised 'ИМП СОЛ…'
+free   LARGE SAMPLE/LFO DEST  ellipsised 'ПИА…'
+free   LARGE VOICE/ENV DEST   ellipsised 'Х…'
+free   LARGE VOICE/LFO DEST   ellipsised 'ХОР…'
+free   LARGE VOICE/MIXER      ellipsised 'ХОР А…'
+free   LARGE TRIO/ENV DEST    ellipsised 'ГУ…'
+free   LARGE TRIO/LFO DEST    ellipsised 'ГУСТО…'
+free   LARGE TRIO/MIXER       ellipsised 'ГУСТОЙ Б…'
+free   LARGE TRIO/AUTO LIST   ellipsised 'ГУСТ…'
+free   LARGE WHEEL/LFO        ellipsised 'ПОЛНЫЙ ОРГ…'
+free   LARGE WHEEL/LFO DEST   ellipsised 'ПОЛ…'
+free   LARGE WHEEL/MOD        ellipsised 'ПОЛНЫЙ ОР…'
+free   LARGE WHEEL/SLICER     ellipsised 'ПОЛНЫЙ О…'
+free   LARGE WHEEL/TOOLS      ellipsised 'ПОЛНЫЙ…'
+free   LARGE WHEEL/MIXER      ellipsised 'ПОЛН…'
+free   LARGE WHEEL/AUTO LIST  ellipsised 'ПО…'
+free   LARGE GRAIN/ENV DEST   ellipsised 'О…'
+free   LARGE GRAIN/LFO DEST   ellipsised 'ОБЛА…'
+free   LARGE GRAIN/AUTO LIST  ellipsised 'ОБЛ…'
+free   LARGE PHYS/ENV DEST    ellipsised 'З…'
+free   LARGE PHYS/LFO DEST    ellipsised 'ЗВО…'
+free   LARGE PHYS/SLICER      ellipsised 'ЗВОН ДЕРЕ…'
+free   LARGE PHYS/SYSTEM      ellipsised 'ЗВОН ДЕР…'
+free   LARGE PHYS/MIXER       ellipsised 'ЗВОН…'
+free   LARGE PHYS/MIXER       ellipsised 'ЗВОН ДЕ…'
+free   LARGE DRUM/SLICER      ellipsised 'УДАРНА…'
+free   LARGE DRUM/SYSTEM      ellipsised 'УДАРН…'
+free   LARGE NOISE/ENV DEST   ellipsised 'ВЕ…'
+free   LARGE FM6/ENV DEST     ellipsised 'ЭЛ…'
+free   LARGE FM6/LFO DEST     ellipsised 'ЭЛ ПИА…'
+free   LARGE FM6/MIXER        ellipsised 'ЭЛ ПИ…'
+free   LARGE FM6/MIXER        ellipsised 'ЭЛ ПИАНИ…'
+free   LARGE SLICE/ENV DEST   ellipsised 'Р…'
+free   LARGE SLICE/AUTO LIST  ellipsised 'РЕЗ…'
+MENU > LARGE (FLAT and LINE, every palette, the page / value sweep): 0 lint findings; 1420 screens with tall cards
+  tall card values: 245369 in L, 2 in M (a glyph not in L: "&"), 68942 in M (L too wide), 3487 in S
+  too wide for L, e.g.: '355' 'USR2' '1/16' 'ВЫКЛ' '-6.0' '1.18' 'СИНУС' 'МОД' 'МИКС' '-100' 'ПО 4' 'ТЕСНО' '+ОКТ' 'ПО 3' 'ТЕМП' 'ПОСЛ'
+  in S, e.g.: 'ДЛИНА' 'МИНОР' 'ЛЕГАТО' 'КАН1-4' 'ПИАНО' 'СЛУЧАЙ' '2 ТАКТА' '4 ТАКТА' 'МАЖОР' 'ГАРМОН' 'ФРИГИЙ' 'ЛИДИЙ' 'ЛОКРИЙ' 'МЕЛОД' 'КВИНТА' 'МНОГО'
+
+draw cost on the host (cc -O1; only the ratios mean anything on the device):
+  screen            full redraw us   texts+icons   glyph px read
+  home                        56.6            26            6672
+  presets                     53.3            37           12138
+  step                        49.0            22            6191
+  roll_chords                 49.9            22            5992
+  drum                        53.0            32            8726
+  mixer                       63.8            61           12532
+  menu                        57.2            25           11296
+  about_credits              121.0            48           39747
+  confirm_project             43.5            12            5836
+  HOME, a frame without force (lazy strips): 16.2 us, 0 texts
+  roll_chords: the panel redrawn 24.3 us; an unchanged frame (signature only) 0.52 us
+  roll_playing: the panel redrawn 24.5 us; an unchanged frame (signature only) 0.56 us
+  drum: the panel redrawn 23.2 us; an unchanged frame (signature only) 0.17 us
+  roll frame (header BPM 129->130 and card TUNE 19->20, strips only): 5.49 us, 1254 glyph px, 2658 px blitted; header + 4 cards redrawn whole: 18.36 us, 4149 glyph px, 15792 px blitted
+  MENU > LARGE:
+  home                        57.4            32            9731
+  edit_analog                 53.7            29           10909
+  env                         51.8            29            9214
+  lfo                         52.9            27            8614
+  mixer                       60.2            41           11136
+  fx                          55.1            30           11767
+  pattern                     50.9            28            8685
+  LARGE HOME, a frame without force (lazy strips): 9.4 us, 0 texts
+  LARGE ENV, a frame without force (lazy strips): 1.3 us, 0 texts
+
+alignment: 2368277 measurements of 74 places, 0 off by 1 px or more (OUTDIR/align.txt)
+
+0 lint findings, 0 inks on their own colour, 1284 ellipsised free texts, 0 GREY / MONO pixels off gray / neutral; 164394 column values swept; 116 FM6 charts linted; 1000 cards linted with MOTION's icon
