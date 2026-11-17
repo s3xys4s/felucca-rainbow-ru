@@ -143,7 +143,8 @@ static void al_item(int32_t x0, int32_t y0, int32_t x1, int32_t y1, int vy, cons
 static int al_alnum(const char *s)
 {
     for (; *s; s++)
-        if ((*s >= 'A' && *s <= 'Z') || (*s >= 'a' && *s <= 'z') || (*s >= '0' && *s <= '9')) return 1;
+        if ((*s >= 'A' && *s <= 'Z') || (*s >= 'a' && *s <= 'z') || (*s >= '0' && *s <= '9') ||
+            (uint8_t)*s >= 0xC0 || (uint8_t)*s == 0xA8 || (uint8_t)*s == 0xB8) return 1; /* CP1251 Cyrillic */
     return 0;
 }
 static void al_text(int32_t x0, int32_t y0, int32_t x1, int32_t y1, const char *s, uint32_t flags)
@@ -391,7 +392,7 @@ static void fm6_hook(uint32_t kind, uint32_t a, uint32_t b)
 
 static void finding(const char *what, const rbox_t *b, const rbox_t *o)
 {
-    static char seen[600][64];
+    static char seen[12000][64];
     static uint32_t nseen;
     char key[64];
     uint32_t i;
@@ -399,7 +400,7 @@ static void finding(const char *what, const rbox_t *b, const rbox_t *o)
     snprintf(key, sizeof key, "%.20s|%.14s|%.24s", cur_name, what, b->s);
     for (i = 0; i < nseen && strcmp(seen[i], key); i++) ;
     if (i < nseen) return;                       /* each finding once per screen */
-    if (nseen < 600u) strcpy(seen[nseen++], key);
+    if (nseen < 12000u) strcpy(seen[nseen++], key);
     else return;
     fprintf(rep, "LINT %-22s %-32s '%s' (%d,%d)-(%d,%d)", cur_name, what, b->s, b->x0, b->y0, b->x1, b->y1);
     if (o) fprintf(rep, " / '%s' (%d,%d)-(%d,%d)", o->s, o->x0, o->y0, o->x1, o->y1);
@@ -1141,7 +1142,13 @@ static void draw(int s)
     }
     if (s == S_SPLASH) {                          /* the power-on splash (main.c, before the UI): its lines, the version
                                                    * shown FELUCCA_VERSION (run_tests.sh: src/felucca.c's) */
-        static const char WANT[] = "Felucca|" FELUCCA_VERSION "|H\xFCgelton Instruments|with community";
+        static const char WANT_EN[] = "Felucca|" FELUCCA_VERSION "|H\xFCgelton Instruments|with community";
+#ifdef UI_RUSSIAN
+        char want_ru[192];
+        const char *WANT = ru_display(WANT_EN, want_ru, sizeof want_ru);
+#else
+        const char *WANT = WANT_EN;
+#endif
         splash_seen[0] = 0;
         in_splash = 1;
         draw_splash();

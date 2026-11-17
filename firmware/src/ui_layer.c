@@ -712,8 +712,43 @@ static uint16_t lc_box(int32_t x, int32_t y, int32_t w, int32_t h, uint16_t fill
 static void lcell(int32_t x, int32_t y, int32_t h, const char *note, uint32_t icon, uint32_t icon2, const char *name,
                   uint32_t st, int tri)
 {
+#ifdef UI_RUSSIAN
+    char rn[12];
+    if (note) note = ru_note_label(note, rn, sizeof rn);
+#endif
     uint16_t ink, fill = lc_fill(st, &ink), idle = fill == T_RAISE;
     fill = lc_box(x, y, lc_w, h, fill);
+#ifdef UI_RUSSIAN
+    /* Cyrillic note names need their own line. Keep the same keys and colours. */
+    if (note) {
+        if (h < 28 && icon2) {
+            cv_text_on(x+1, y+CAP_IN(S,h), &AF_S, note, idle ? T_MID : ink, fill);
+            cv_icon_in(x+lc_w-13, y, 0, h, 12, icon2, ink, fill);
+        } else cv_text_in(x, y + (h >= 28 ? -2 : CAP_IN(S, h)), lc_w, &AF_S, note, idle ? T_MID : ink, fill);
+        if (h >= 28) {
+            if (name) {
+                const char *shortname = ru_compact(name);
+                int32_t yy = y + h - 15;
+                if (lc_w == LF_W && icon < ICON_COUNT) {
+                    cv_icon_on(x+2, yy+2, 12, icon, ink, fill);
+                    cv_text_r(x+lc_w-2, yy, &AF_S, shortname, ink, fill);
+                } else cv_text_in(x, yy, lc_w, &AF_S, shortname, ink, fill);
+            } else if (icon < ICON_COUNT) {
+                if (icon2) {
+                    cv_icon_on(x + lc_w/2 - 14, y+h-17, 12, icon, ink, fill);
+                    cv_icon_on(x + lc_w/2 + 2, y+h-17, 12, icon2, ink, fill);
+                } else cv_icon_in(x, y+h-23, lc_w, 20, 16, icon, ink, fill);
+            }
+        }
+        if (tri) cv_rect(x+lc_w-4, y+2, 2, 2, ink);
+        return;
+    }
+    if (name) name = ru_compact(name);
+    if (name && h <= 24) {
+        cv_text_in(x, y+CAP_IN(S,h), lc_w, &AF_S, name, ink, fill);
+        return;
+    }
+#endif
     if (note)
         cv_text_on(x + 5, y + 3, &AF_S, note, idle ? T_MID : ink, fill);
     if (h > 30 && lc_w == LF_W) {
@@ -863,12 +898,19 @@ static void layer_rec(void)
         uint32_t dim = r == 0u && (chain_busy() || !rec_clearable());
         uint16_t ink, fill = lc_box(x, y, LR_KW, LR_H, lc_fill(dim ? LS_DIM : LS_OFF, &ink));
         n[0] = W_NOTE[r];
+#ifdef UI_RUSSIAN
+        { char rn[12];
+          cv_text_on(x+2, y-3, &AF_S, ru_note_label(n,rn,sizeof rn), ink,fill);
+          cv_text_in(x,y+10,LR_KW,&AF_S,ru_compact(r ? RL_LABEL[r-1u] : "CLEAR"),ink,fill);
+        }
+#else
         GFX_HOOK_ALIGN(0, y, 0, y + LR_H, AL_V, "rec layer key cell on its middle");
         cv_text_on(x + 5, y + CAP_IN(S, LR_H), &AF_S, n, fill == T_RAISE || fill == T_SURF ? T_MID : ink, fill);
         GFX_HOOK_ALIGN(0, y, 0, y + LR_H, AL_V, "rec layer key cell on its middle");
         cv_icon_in(x + 15, y, 0, LR_H, 12, r ? RL_ICON[r - 1u] : ICON_CLEAR, ink, fill);
         GFX_HOOK_ALIGN(0, y, 0, y + LR_H, AL_V, "rec layer key cell on its middle");
         cv_text_r(x + LR_KW - 5, y + CAP_IN(S, LR_H), &AF_S, r ? RL_LABEL[r - 1u] : "CLEAR", ink, fill);
+#endif
         if (r == 0u) {                                   /* "T2 SEQUENCE" / "T2 EMPTY" (a song playing: why not) */
             int32_t w = 234 - vx;
             b[0] = 'T';
@@ -915,7 +957,7 @@ static void layer_cards(uint32_t l)
         }
     } else if (l == LAYER_GLO) {                        /* T1..T4 LEVEL (the track's icon; muted: dim) */
         for (c = 0; c < NTRK; c++) {
-            param_format(&TP[P_LEVEL], trk[c].p[P_LEVEL], val, &unit);
+            ui_param_format(&TP[P_LEVEL], trk[c].p[P_LEVEL], val, &unit);
             draw_column(c, "LEVEL", val, unit, glo_sounding(c) ? VAL(c) : T_DIM, RATIO(&TP[P_LEVEL], trk[c].p[P_LEVEL]),
                         trk_icon(c, 1));
         }

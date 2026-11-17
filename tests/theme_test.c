@@ -144,7 +144,11 @@ int main(int argc, char **argv)
     assert(text_w(&AF_L, "abc") == text_w(&AF_L, "ABC"));
     {
         char b[32];
+#ifdef UI_RUSSIAN
+        assert(!text_fit(b, sizeof b, "KICK", &AF_S, 60) && !strcmp(b, "\301\316\327\312\300"));
+#else
         assert(!text_fit(b, sizeof b, "KICK", &AF_S, 60) && !strcmp(b, "KICK"));
+#endif
         assert(text_fit(b, sizeof b, "A VERY LONG PRESET NAME", &AF_S, 60) && text_w(&AF_S, b) <= 60);
         assert(b[strlen(b) - 1] == ELLIPSIS && b[strlen(b) - 2] != ' ');
         assert(text_fit(b, sizeof b, "WWWWWWWW", &AF_M, 1) && b[0] == ELLIPSIS && !b[1]);

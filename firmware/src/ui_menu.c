@@ -77,6 +77,12 @@ static const menu_credit_t MENU_CREDITS[] = {
 
 static int32_t menu_text(const char *s, int32_t y, uint16_t col, int draw)
 {
+#ifdef UI_RUSSIAN
+    char translated[192];
+    /* Wrap the translated paragraph; translating already split English lines
+     * loses phrases and measures the wrong glyph advances. */
+    s = ru_display(s, translated, sizeof translated);
+#endif
     while (*s) {
         char line[64];
         uint32_t n = 0, space = 0, take, prev = 0;
@@ -191,7 +197,11 @@ static const uint16_t MTAB_ICON[MTAB_COUNT] = {ICON_X_EYE, ICON_X_KNOB, ICON_X_S
 #define MT_NX 28                                       /* the name's pen in the one shown; 10 px after it */
 #define MT_X0 6
 #define MT_X1 234
+#ifdef UI_RUSSIAN
+#define MT_GAP 6                                       /* room for Russian tabs, including the animated transition */
+#else
 #define MT_GAP 8                                       /* between two tabs, always (the bar centred in MT_X0..MT_X1) */
+#endif
 #define MT_ONE 64                                      /* mt.pos per tab */
 #define MP_Y 59                                        /* the rows' panel */
 #define MP_PAD 3

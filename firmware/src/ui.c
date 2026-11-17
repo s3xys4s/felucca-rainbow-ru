@@ -551,8 +551,21 @@ static void cursor_fix(void)                           /* LEN got shorter: onto 
 
 static void note_name(char *b, uint32_t n)
 {
+#ifdef UI_RUSSIAN
+    str_cpy(b, RU_NOTE[n % 12u], 6);
+#else
     str_cpy(b, N_NOTE[n % 12u], 4);
+#endif
     fmt_int(b + str_len(b), (int32_t)(n / 12u) - 1);
+}
+
+/* UI-only wrapper: editor/MIDI descriptors keep the original byte format. */
+static void ui_param_format(const param_desc_t *d, int32_t v, char *val, const char **unit)
+{
+    param_format(d, v, val, unit);
+#ifdef UI_RUSSIAN
+    if (d->fmt == F_NOTE) str_cpy(val, RU_NOTE[(uint32_t)v % 12u], 6);
+#endif
 }
 
 static void open_family(uint32_t fam)

@@ -378,7 +378,11 @@ static void nm_draw_panel(void)
         cv_rrect(x, y, 42, 36, 4, T_KEY, T_SURF);
         GFX_HOOK_ALIGN(0, y, 0, y + 36, AL_V | AL_N(2), "name black key name + use centred up/down");
         GFX_HOOK_ALIGN(x, 0, x + 42, 0, AL_H | AL_PASS, "name black key name / use centred across");
+#ifdef UI_RUSSIAN
+        { char rn[12]; cv_text_in(x, y+2, 42, &AF_S, ru_note_label(FN[i], rn, sizeof rn), T_INK, T_KEY); }
+#else
         cv_text_in(x, y + 2, 42, &AF_S, FN[i], T_INK, T_KEY);
+#endif
         GFX_HOOK_ALIGN(x, 0, x + 42, 0, AL_H | AL_PASS, "name black key name / use centred across");
         if (i == NB_LEFT || i == NB_RIGHT)
             cv_icon_in(x, y + 20, 42, 0, 12, i == NB_LEFT ? ICON_X_LEFT : ICON_X_RIGHT, T_INK, T_KEY);

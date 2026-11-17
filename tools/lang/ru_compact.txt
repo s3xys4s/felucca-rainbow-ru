@@ -1,0 +1,44 @@
+# Labels in the original four narrow knob cards (full words remain in menus).
+SAVE|ЗАПИСЬ
+LOAD|ВЗЯТЬ
+CLEAR|УБРАТЬ
+DELETE|УБРАТЬ
+SPLIT|ДЕЛИТЬ
+JOIN|СЛИТЬ
+RENAME|ИМЯ
+ADD|ПЛЮС
+MOVE|СДВИГ
+VALUE|ЧИСЛО
+LEVEL|УРОВ
+ENGINE|ЗВУК
+EVENT|МЕТКА
+AUTOMATION|РУЧКИ
+CHORD|АККОРД
+COUNT-IN|ОТСЧЁТ
+CLICK|ЩЕЛЧОК
+CLICK LEVEL|УРОВ
+ENV|ФОРМА
+ENV DEST|КУДА
+LFO DEST|КУДА
+PATTERN|РИСУНОК
+DRUM|УДАР
+NOISE|ШУМ
+WHEEL|ОРГАН
+GLIDE|СЛАЙД
+TYPE|ВИД
+ROOT|ТОН
+NAME|ИМЯ
+PARAM|РУЧКА
+MODE|РЕЖИМ
+REPEAT|ПОВТОР
+END|КОНЕЦ
+START|СТАРТ
+SOUND|ЗВУК
+PRESETS|ЗВУКИ
+FILTER|ФИЛЬТР
+FREEZE|ЛЁД
+FILL|ВСЕ
+RANDOM|ШАНС
+DRUM|УДАР
+SMPL|СМПЛ
+PHYS|СТРУН

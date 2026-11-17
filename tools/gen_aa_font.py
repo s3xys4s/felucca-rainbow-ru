@@ -38,8 +38,16 @@ FONTS = Path(__file__).resolve().parents[1] / "fonts"
 LOCAL_INTER = os.path.expanduser("~/Library/Fonts/Inter.ttc")   # 4.001: 0 Regular, 10 Medium, 12 SemiBold
 EXTRAS = [0xA9, 0xB0, 0xB7, 0xC4, 0xD6, 0xDC, 0xE4, 0xF6, 0xFC, 0x2026]  # (c) deg . A: O: U: a: o: u: (Latin-1), ...
 CODE = {0x2026: 0x85}                  # characters outside Latin-1 -> their one-byte code in the firmware
+RUSSIAN = os.environ.get("KID_LANG") == "ru"
+if RUSSIAN:
+    EXTRAS = [0xFC, 0xA9, 0xB0, 0xB7, 0x2026, 0x2116, 0x401, 0x451] + list(range(0x410, 0x450))
+    CODE[0xFC] = 0x81                 # preserve Hügelton's name, apart from Cyrillic soft sign
+    CODE[0x2116] = 0xB9
+    CODE.update({c: chr(c).encode('cp1251')[0] for c in [0x401, 0x451] + list(range(0x410, 0x450))})
 PHASES, PHASES_L = 2, 2                # horizontal phases per glyph (aa_raster.raster_font): S M, L. (Rainbow mode: 2, not
                                        # 4, for S and M: half-pixel letter spacing, 14.7 KB less, no difference to see)
+if RUSSIAN:
+    PHASES_L = 1                       # large titles: whole-pixel phase saves Flash for the Cyrillic alphabet
 # faces stored Huffman-coded (--huff): M and L. S, the most drawn and the least compressible (-15 %), stays
 # 2 px per byte, so the labels draw at full speed
 HUFF = [("M", "L")]
@@ -49,6 +57,8 @@ HUFF = [("M", "L")]
 # space as its range and the rest as extras
 # (ui_test.c checks that every L string is covered)
 L_CHARS = " #+-./0123456789ABCDEFGHIJKLMNOPQRSTUVWXY"
+if RUSSIAN:
+    L_CHARS += "ZЁ" + ''.join(chr(c) for c in range(0x410, 0x430))
 
 
 def preset(name):
@@ -195,8 +205,9 @@ def emit(face, tracking, gamma, kern_min):
         data += bytes(2)                               # gfx.c cv_alpha_hc reads up to 2 bytes ahead
     assert len(data) < 65536, "glyph data over 64 KiB: split the face"
     kern = sorted(r["kern"].items())
-    keys = [(ord(a) << 8) | ord(b) for (a, b), _ in kern if ord(a) < 256 and ord(b) < 256]
-    deltas = [d for (a, b), d in kern if ord(a) < 256 and ord(b) < 256]
+    keys = [(CODE.get(ord(a), ord(a)) << 8) | CODE.get(ord(b), ord(b)) for (a, b), _ in kern
+            if CODE.get(ord(a), ord(a)) < 256 and CODE.get(ord(b), ord(b)) < 256]
+    deltas = [d for (a, b), d in kern if CODE.get(ord(a), ord(a)) < 256 and CODE.get(ord(b), ord(b)) < 256]
     order = sorted(range(len(keys)), key=lambda i: keys[i])
     keys, deltas = [keys[i] for i in order], [deltas[i] for i in order]
     psh = phases.bit_length() - 1
@@ -247,6 +258,8 @@ def main():
            "Copyright 2022 The Inter Project Authors; see assets/fonts/OFL.txt) */",
            "#pragma once", "#include <stdint.h>", ""]
     total = 0
+    if RUSSIAN:
+        out.append('#define UI_RUSSIAN 1')
     for f in faces:
         text, c = emit(f, a.tracking, a.gamma, a.kern_min)
         out.append(text)

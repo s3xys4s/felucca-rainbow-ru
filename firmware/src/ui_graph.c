@@ -109,9 +109,14 @@ static void graph_steps(const track_t *t, uint16_t c)
 #define PR_ROWS 21                                  /* semitones shown (1.75 octaves) */
 #define PR_RH 5                                     /* px per row */
 #define PR_Y0 9                                     /* the top row (canvas y) */
+#ifdef UI_RUSSIAN
+#define PR_X0 43
+#define PR_KX 32
+#else
 #define PR_X0 35                                    /* the first step column */
-#define PR_CW 12                                    /* px per step */
 #define PR_KX 24                                    /* the keyboard strip, 9 px */
+#endif
+#define PR_CW 12                                    /* px per step */
 static struct {
     uint8_t lo, trk, init, moving;                    /* lo: the note of the bottom row; moving: on its way */
     uint32_t frame;
@@ -237,12 +242,12 @@ static void graph_roll(const track_t *t, uint16_t c)
         if (pc == 0u) {
             cv_rect(PR_X0, y + PR_RH - 1, gw, 1, T_RAISE);
             note_name(nb, (uint32_t)n);
-            GFX_HOOK_ALIGN(0, y, 23, y + PR_RH, AL_V, "piano roll C label on its row");
-            GFX_HOOK_ALIGN(0, y, 23, y + PR_RH, AL_R | AL_PASS, "piano roll C labels' right edge");
+            GFX_HOOK_ALIGN(0, y, PR_KX - 1, y + PR_RH, AL_V, "piano roll C label on its row");
+            GFX_HOOK_ALIGN(0, y, PR_KX - 1, y + PR_RH, AL_R | AL_PASS, "piano roll C labels' right edge");
             {   /* its ink ends at x 23, a column before the keys (by the advance, C1's 1 ended 2 px short) */
                 int32_t b[4];
                 text_ink(&AF_S, nb, b);
-                cv_text_on(23 - b[2], y - 5, &AF_S, nb, T_DIM, T_SURF);   /* (the widest, "C-1", inside the panel) */
+                cv_text_on(PR_KX - 1 - b[2], y - 5, &AF_S, nb, T_DIM, T_SURF);
             }
         }
     }
@@ -342,7 +347,7 @@ static void graph_chord(const track_t *t, uint16_t c)
     uint32_t n, i, j, k = trk_index(t), lo, cnt, w;
     int32_t r;
     uint16_t mask;
-    char b[12];
+    char b[24];                     /* Russian root plus the complete chord suffix */
     const char *cap = "LAST";
     if (!t->p[P_CHRD]) {
         panel_note("CHORD KEYS OFF", "[K1] DIA3: IN-KEY CHORDS", 0);   /* (the title says what they are) */
@@ -365,6 +370,9 @@ static void graph_chord(const track_t *t, uint16_t c)
     if (trk_vmode(t) != V_POLY)
         cap = "ROOT ONLY";                              /* MONO / LEGATO / UNISON */
     chord_name(b, (uint32_t)r, mask);
+#ifdef UI_RUSSIAN
+    { char rn[24]; str_cpy(b, ru_note_label(b, rn, sizeof rn), sizeof b); }
+#endif
     cv_text_on(14, 8, &AF_M, b, T_TEXT, T_SURF);
     GFX_HOOK_ALIGN(0, 0, 0, 8 + AF_M.asc, AL_B, "chord caption on the name's baseline");
     cv_text_r(226, 8 + AF_M.asc - AF_S.asc, &AF_S, cap, T_MID, T_SURF);   /* on the name's baseline */
@@ -439,7 +447,7 @@ static void graph_mod(const track_t *t, uint16_t c)
         cv_line(88, y + 4, 92, y + 8, col);
         cv_line(88, y + 12, 92, y + 8, col);
         cv_text_on(102, y + 1, &AF_S, mod_dst_name(t, p[1]), col, bg);
-        param_format(&TP[P_M1AMT], p[2], b, &unit);
+        ui_param_format(&TP[P_M1AMT], p[2], b, &unit);
         cv_text_on(cv_text_on(170, y + 1, &AF_S, b, col, bg) + 2, y + 1, &AF_S, unit, sel ? T_INK : T_DIM, bg);
     }
 }
@@ -871,7 +879,11 @@ static void page_title(char *ti)
         fmt_int(ti + str_len(ti), (int32_t)n);
     }
     if (pg->graph == GR_ROLL && !drum_track(t)) {  /* the piano roll: its tinted rows' scale ("C MIN") */
+#ifdef UI_RUSSIAN
+        str_cpy(ti, RU_NOTE[(uint32_t)t->p[P_ROOT] % 12u], 6);
+#else
         str_cpy(ti, N_NOTE[(uint32_t)t->p[P_ROOT] % 12u], 4);
+#endif
         str_cpy(ti + str_len(ti), " ", 4);
         str_cpy(ti + str_len(ti), N_SCALE[clamp(t->p[P_SCALE], 0, (int32_t)(sizeof N_SCALE / sizeof N_SCALE[0]) - 1)], 8);
     }
@@ -990,6 +1002,9 @@ static void list_row(int32_t y, int sel, const char *tag, uint16_t tc, const cha
     if (sel)
         cv_rrect(6, y, 228, 16, 4, T_THEME, T_SURF);
     GFX_HOOK_ALIGN(0, y, 0, y + 16, AL_V, "list row text centred up/down");
+#ifdef UI_RUSSIAN
+    tag = ru_compact(tag);
+#endif
     cv_text_on(14, y + CAP_IN(S, 16), &AF_S, tag, sel ? T_INK : tc, bg);
     if (name[0])
         GFX_HOOK_ALIGN(0, y, 0, y + 16, AL_V, "list row text centred up/down");
@@ -1163,7 +1178,7 @@ static void graph_events(void)
             cv_text_on(14, y + CAP_IN(S, 16), &AF_S, lock ? "LOCK" : "AUTO", sel ? T_INK : lock ? T_ACCENT : T_MID, bg);
             GFX_HOOK_ALIGN(0, y, 0, y + 16, AL_V, "list row text centred up/down");
             cv_text_on(54, y + CAP_IN(S, 16), &AF_S, b, sel ? T_INK : T_MID, bg);
-            param_format(d, e->value, b, &unit);
+            ui_param_format(d, e->value, b, &unit);
             if (unit && unit[0] && str_len(b) + str_len(unit) < sizeof b)
                 str_cpy(b + str_len(b), unit, sizeof b - str_len(b));
             ev_name(t, id, nm);

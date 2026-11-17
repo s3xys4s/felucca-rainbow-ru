@@ -8,7 +8,8 @@ whole string (advances and GPOS kerning at 16 x the size).
 
 Per glyph: its displacement d = ink centroid (tables) - ink centroid (reference); area coverage keeps the first
 moment, so d is how far the glyph sits from its true place. Per pair: gap error = d[i+1] - d[i], the error of
-the space between two neighbours. Fails when a pair of S or M is off by more than 0.25 px or L by more than 0.5 px.
+the space between two neighbours. The limit follows the available raster phases: at least 0.25 px for S/M,
+0.5 px for L, and one phase step for faces using fewer phases (Rainbow S/M: 0.5 px, Russian L: 1 px).
 
   text_spacing_test.py [ui_fonts.h] [--png DIR [--tag NAME]] [--rule gfx|rounded] [--no-limit]
   (PNG: the specimen strings x4, gray on black; --rule rounded measures tables made before the phases)
@@ -34,6 +35,9 @@ UPPER = ["CUTOFF", "RESO", "LEVEL", "DECAY", "RELEASE", "SOUND", "OCOE", "COCO",
          "FELUCCA", "PRESETS", "ANALOG", "DIGITAL", "PITCH", "SWING", "AV AW LT TA YO"]
 RULE = ["gfx"]   # "gfx": src/gfx.c cv_text; "rounded": the earlier rule (each glyph at the rounded pen, 1 phase)
 LIMIT = {"S": 0.25, "M": 0.25, "L": 0.5}
+if gf.RUSSIAN:
+    LOWER += ['Привет', 'Сохранить', 'Пианино', 'Ёжик', 'Шёпот', 'Соль', 'ДО# РЕ# ФА# СОЛЬ# ЛЯ#']
+    UPPER += ['ПРИВЕТ', 'СОЛЬ', 'ЁЖИК', 'ЖИРАФ', 'СОХРАНИТЬ', 'ДО# РЕ# ФА# СОЛЬ# ЛЯ#']
 
 
 def parse(path):
@@ -82,7 +86,7 @@ def place(f, s):
     """src/gfx.c cv_text_flags: [(ch, gx, entry)] for a string drawn at x = 0"""
     out, pen, prev, psh, err = [], 0, 0, f["psh"], 0
     for ch in s:
-        c = ord(ch)
+        c = gf.CODE.get(ord(ch), ord(ch))
         if ord("a") <= c <= ord("z") and f["last"] < ord("a"):
             c -= 32
         if prev:
@@ -181,16 +185,19 @@ def main():
         font_hi = ar.open_font(font, px * SS)
         words = LOWER if f["last"] >= ord("z") else UPPER
         # a sparse face (L): the words it can draw (the firmware draws no others in it)
-        words = [w for w in words if all(glyph_at(f, ord(ch.upper())) is not None for ch in w)]
+        words = [w for w in words if all(glyph_at(f, gf.CODE.get(ord(ch.upper()), ord(ch.upper()))) is not None for ch in w)]
         pairs = [p for s in words for p in measure(f, font_hi, s)]
         e = sorted(pairs, key=lambda p: -abs(p[1]))
         mx = abs(e[0][1])
         rms = (sum(v * v for _, v in pairs) / len(pairs)) ** 0.5
-        over = sum(abs(v) > LIMIT[name] for _, v in pairs)
-        ok = mx <= LIMIT[name] + 1e-9
+        # Rainbow uses 2 phases, not the parent project's 4. A gap can differ
+        # by one phase step; a one-phase face can differ by one pixel.
+        limit = max(LIMIT[name], 1.0 / (1 << f['psh']))
+        over = sum(abs(v) > limit for _, v in pairs)
+        ok = mx <= limit + 1e-9
         bad += not ok
         print(f"  {name} {px}px x{1 << f['psh']} phases: {len(pairs)} pairs, gap error max {mx:.3f} px, rms {rms:.3f} px, "
-              f"{over} over {LIMIT[name]} px {'ok' if ok else 'FAIL'}")
+              f"{over} over {limit} px {'ok' if ok else 'FAIL'}")
         print("    worst: " + ", ".join(f"{p!r} {v:+.2f}" for p, v in e[:10]))
         if a.png:
             Path(a.png).mkdir(parents=True, exist_ok=True)

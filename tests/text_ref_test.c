@@ -152,7 +152,12 @@ int main(void)
                     uint16_t fg = k ? T_TEXT : T_THEME, bg = k ? T_BG : T_SURF;
                     int32_t e0, e1;
                     for (uint32_t i = 0; i < W * H; i++) ref[i] = bg;
-                    e0 = ref_text(3, 2, F[f], STR[s], fg, bg);
+                    const char *reference = STR[s];
+#ifdef UI_RUSSIAN
+                    char ru[192];
+                    reference = ru_display(reference,ru,sizeof ru);
+#endif
+                    e0 = ref_text(3, 2, F[f], reference, fg, bg);
                     cv_begin(W, H, bg);
                     e1 = cv_text(3, 2, F[f], STR[s], fg);
                     bad_pen += e0 != e1;

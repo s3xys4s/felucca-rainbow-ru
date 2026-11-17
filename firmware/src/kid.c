@@ -396,6 +396,12 @@ static const uint8_t KID_FONT[][7] = {
 #define KID_GLYPH_N ((int32_t)(sizeof KID_FONT / sizeof KID_FONT[0]))
 static int32_t kid_glyph_of(char c)
 {
+#ifdef KID_RUSSIAN
+    if ((uint8_t)c >= 0xC0u)
+        return KID_GLYPH_N + ((uint8_t)c & 31u);
+    if ((uint8_t)c == 0xA8u || (uint8_t)c == 0xB8u)
+        return KID_GLYPH_N + 32;
+#endif
     if (c >= 'A' && c <= 'Z')
         return c - 'A';
 #ifdef KID_KANA_N
@@ -410,6 +416,10 @@ static int32_t kid_glyph_of(char c)
 /* a glyph's row gy: KID_ADV - 1 bits, the left one highest (the 5 px letters centred in a wider step) */
 static inline uint32_t kid_glyph_row(int32_t g, int32_t gy)
 {
+#ifdef KID_RUSSIAN
+    if (g >= KID_GLYPH_N)
+        return KID_CYR[g - KID_GLYPH_N][gy];
+#endif
 #ifdef KID_KANA_N
     if (g >= KID_GLYPH_N)
         return KID_KANA[g - KID_GLYPH_N][gy];
@@ -1014,7 +1024,11 @@ static uint32_t kid_name_load(char *out)          /* the kept name, its spaces a
     const uint8_t *b = KID_NAME_AT;
     uint32_t i, n = 0;
     for (i = 0; i < KID_NAME_MAX; i++)
-        if (b[i] != ' ' && (b[i] < 'A' || b[i] > 'Z'))
+        if (b[i] != ' ' && (b[i] < 'A' || b[i] > 'Z')
+#ifdef KID_RUSSIAN
+            && !(b[i] >= 0xC0u && b[i] <= 0xDFu) && b[i] != 0xA8u
+#endif
+        )
             return 0;
     if (kid_name_check(b) != b[KID_NAME_MAX])
         return 0;
@@ -1065,14 +1079,19 @@ static void kid_name_open(void)
 
 static void kid_name_input(uint32_t pressed)       /* the NAME's own controls; everything else waits */
 {
+#ifdef KID_RUSSIAN
+    static const char ABC[] = " \300\301\302\303\304\305\250\306\307\310\311\312\313\314\315\316\317\320\321\322\323\324\325\326\327\330\331\332\333\334\335\336\337ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+#else
     static const char ABC[] = " ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+#endif
+    const int32_t abc_n = (int32_t)sizeof ABC - 1;
     uint32_t id;
     int32_t s;
     if ((s = KID_PRESET_TURN()) != 0) {           /* PRESETS: the letter, round the alphabet (a space first) */
         int32_t i = 0;
-        while (i < 27 && ABC[i] != kid.name_ed[kid.name_cur])
+        while (i < abc_n && ABC[i] != kid.name_ed[kid.name_cur])
             i++;
-        kid.name_ed[kid.name_cur] = ABC[(i % 27 + (s > 0 ? 1 : 26)) % 27];
+        kid.name_ed[kid.name_cur] = ABC[(i % abc_n + (s > 0 ? 1 : abc_n - 1)) % abc_n];
     }
     if ((s = panel_enc(EN_ALGO)) != 0)            /* ALGORITHM: the next letter or the one before */
         kid.name_cur = (uint8_t)clamp((int32_t)kid.name_cur + (s > 0 ? 1 : -1), 0, (int32_t)KID_NAME_MAX - 1);
@@ -2423,9 +2442,9 @@ static struct {
     const char *txt;
     kid_txt_t bt;                       /* the band's text */
     kid_txt_t bt2;                      /* .. its second line (a long name: two lines), sc 0 = none */
-    char l1[24], l2[24];
+    char l1[32], l2[24];
     char cname[12];                     /* CHORDS: the chord's name */
-    uint16_t ccol[24];                  /* KB_CHORD: the colour of each of l1's letters */
+    uint16_t ccol[32];                  /* KB_CHORD: includes five Russian note names */
     int8_t icon;                        /* ALGORITHM's mode as a picture at the band's left (KID_ICON_*), -1 none */
     int16_t pic;                        /* .. or, in FOLLOW, the song's friend picture (an art index), -1 none */
     int16_t ol;                         /* its outline (px) */
@@ -2619,8 +2638,9 @@ static uint32_t kid_chord_band_n(const uint8_t *pcs, uint32_t n, const char *nam
                 break;
             }
     }
-    for (i = 0; i < n && p < kf.l1 + 18; i++) {                   /* (DO RE MI: up to 4 letters a note) */
+    for (i = 0; i < n; i++) {
         const char *l = kid_note_name(pcs[i]);
+        if ((uint32_t)(p-kf.l1) + str_len(l) + (i != 0) >= sizeof kf.l1) break;
         if (i)
             *p++ = ' ';
         for (; *l; l++, p++) {
@@ -2633,6 +2653,7 @@ static uint32_t kid_chord_band_n(const uint8_t *pcs, uint32_t n, const char *nam
     kf.band = KB_CHORD;
     kf.txt = kf.bt.s = kf.l1;
     kf.bt.sc = (int16_t)(str_len(kf.l1) * (4u * KID_ADV) - 4u <= 232u ? 4 : str_len(kf.l1) * (3u * KID_ADV) - 3u <= 232u ? 3 : 2);
+    while (kf.bt.sc > 1 && str_len(kf.l1) * KID_ADV * (uint32_t)kf.bt.sc - (uint32_t)kf.bt.sc > 232u) kf.bt.sc--;
     w = str_len(kf.l1) * KID_ADV * (uint32_t)kf.bt.sc - (uint32_t)kf.bt.sc;
     kf.bt.x = (int16_t)((240 - (int32_t)w) / 2);
     kf.bt.y = (int16_t)(q ? KID_BAND_Y + 4 : KID_BAND_Y + 15);
@@ -2960,16 +2981,23 @@ static uint32_t kid_band_icon(uint32_t sig)
     if (kf.bt2.sc)
         w2 = (int32_t)(str_len(kf.bt2.s) * KID_ADV) * kf.bt2.sc - kf.bt2.sc;
     if (pic >= 0 && (w1 > 178 || w2 > 178) && kf.bt.sc > 2) {    /* (a song's name: smaller, so its picture always fits) */
-        kf.bt.sc = 2;
-        w1 = (int32_t)(str_len(kf.bt.s) * KID_ADV) * 2 - 2;
         if (kf.bt2.sc) {
-            kf.bt2.sc = 2;
+            kf.bt.sc = kf.bt2.sc = 2;
+            w1 = (int32_t)(str_len(kf.bt.s) * KID_ADV) * 2 - 2;
             w2 = (int32_t)(str_len(kf.bt2.s) * KID_ADV) * 2 - 2;
             kf.bt.y = (int16_t)(KID_BAND_Y + 12);
             kf.bt2.y = (int16_t)(KID_BAND_Y + 32);
         } else {
-            kf.bt.y = (int16_t)(KID_BAND_Y + (56 - 14) / 2 + 2);
+            /* Keep a long note as large as fits beside the song picture.
+             * Include its outline: SOL# in Russian needs five glyphs. */
+            int32_t advance = (int32_t)(str_len(kf.bt.s) * KID_ADV) - 1;
+            while (kf.bt.sc > 2 && advance * kf.bt.sc + (kf.bt.sc >= 6 ? 6 : 4) > 178)
+                kf.bt.sc--;
+            w1 = advance * kf.bt.sc;
+            kf.bt.y = (int16_t)(KID_BAND_Y + (56 - 7 * kf.bt.sc) / 2 + 2);
         }
+        /* An outline wider than a small glyph's stroke fills its counters. */
+        kf.ol = kf.bt.sc >= 6 ? 3 : kf.bt.sc >= 3 ? 2 : 1;
     }
     if (w1 > 178 || w2 > 178)
         return sig;
@@ -3005,7 +3033,7 @@ static uint16_t kid_band_px(int32_t x, int32_t y)
     if (!k && kf.bt2.sc)
         k = kid_text_at(&kf.bt2, x, y, kf.ol);
     if (k == 1 && kf.band == KB_CHORD && kid_text_at(&kf.bt, x, y, kf.ol) == 1)   /* (a chord: each letter its colour) */
-        return kf.ccol[((x - kf.bt.x) / (KID_ADV * kf.bt.sc)) % 16];
+        return kf.ccol[((x - kf.bt.x) / (KID_ADV * kf.bt.sc)) % 32];
     if (k)
         return k == 1 ? kf.ink : KID_INK;
     if (kf.meter >= 0 && y >= (int32_t)KID_BAND_Y + 38) {         /* the meter: 8 dots */

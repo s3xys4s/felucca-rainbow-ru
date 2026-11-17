@@ -156,7 +156,7 @@ static void lcd_init(void) {}
 #include "../../firmware/src/ui_menu.c"
 #include "../../firmware/src/ui_input.c"
 #include "../../firmware/src/ui_layer.c"
-#if KID_LANG                            /* (EMU_CFLAGS=-DKID_LANG=1: build/gen/kid_lang.c, tools/gen_kid_lang.py) */
+#if KID_LANG || defined(UI_RUSSIAN)      /* native and WebAssembly use the same generated language */
 #include "kid_lang.c"
 #else
 #include "../../firmware/src/kid.c"

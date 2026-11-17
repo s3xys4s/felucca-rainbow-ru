@@ -28,6 +28,7 @@ int main(int argc, char **argv)
         return 2;
     web_nor_erase();
     web_boot();
+    web_kid(0);                  /* match emu_test.mjs device(): adult mode in both builds */
     render(500);
     web_test_heavy();
     web_buttons(1u << B_PLAY);

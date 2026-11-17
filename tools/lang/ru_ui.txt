@@ -1,0 +1,711 @@
+# English|Russian; display-only dictionary, never applied to MIDI/storage.
+ABOUT|О ПРОЕКТЕ
+ABOUT / CREDITS|АВТОРЫ
+ACC|АКЦЕНТ
+ACCENT|АКЦЕНТ
+ACID|КИСЛОТА
+ADD|ДОБАВИТЬ
+ADD A SONG ROW|ДОБАВЬ ЧАСТЬ ПЕСНИ
+ALGORITHM|АЛГОРИТМ
+ALL|ВСЕ
+ALL OFF|ВСЁ ВЫКЛ
+ALLOC|ВЫБОР
+ALREADY LISTED|УЖЕ В СПИСКЕ
+AMP|УРОВ
+AMT|СИЛА
+ANALOG|АНАЛОГ
+ANIM|АНИМАЦИЯ
+ANLG|АНЛГ
+ANY KEY: CANCEL|ЛЮБАЯ КЛАВИША: ОТМЕНА
+ARP|АРП
+ARP 2|ПЕРЕБОР 2
+AT|НАЖИМ
+ATK|НАЧАЛО
+AUDIO|ЗВУК
+AUTO|АВТО
+AUTO LIST|АВТОСПИСОК
+AUTOMATION|ДВИЖЕНИЯ РУЧЕК
+AUTOMATION CLEARED|ДВИЖЕНИЯ УДАЛЕНЫ
+AUTOMATION FULL|НЕТ МЕСТА ДЛЯ ДВИЖЕНИЙ
+BACK|НАЗАД
+BAR 1 OF 2|ТАКТ 1 ИЗ 2
+BASIC BEAT|ПРОСТОЙ РИТМ
+BASS+|БАС+
+BEAT|РИТМ
+BELL|ЗВОН
+BLUES|БЛЮЗ
+BPM|ТЕМП
+BPM LOCK|ЗАЩИТА ТЕМПА
+BPM LOCKED|ТЕМП ЗАЩИЩЁН
+BUS|ОБЩИЙ
+CALIBRATION|ПРОВЕРКА КНОПОК
+CANCEL|ОТМЕНА
+CDP|ЧАСТ
+CH1-4|КАН1-4
+CHANCE|ШАНС
+CHAR|БУКВА
+CHECK HEAD|ПРОВЕРКА ЗАГОЛОВКА
+CHO|ХОР
+CHOP|РЕЗКА
+CHORD|АККОРД
+CHORD KEYS OFF|АККОРДЫ ВЫКЛЮЧЕНЫ
+CHORUS|ХОР
+CHR|ВСЕ
+CHRD|АККОРД
+CLAP|ХЛОПОК
+CLEAR|ОЧИСТИТЬ
+CLEAR SONG ORDER?|ОЧИСТИТЬ ПОРЯДОК ПЕСНИ?
+CLEAR T1 AUTOMATION?|СТЕРЕТЬ ДВИЖЕНИЯ Т1?
+CLEAR T1 SEQUENCE?|СТЕРЕТЬ НОТЫ Т1?
+CLEAR TRACK 1?|ОЧИСТИТЬ ДОРОЖКУ 1?
+CLICK|ЩЕЛЧОК
+CLICK LEVEL|ГРОМКОСТЬ ЩЕЛЧКА
+CLK|ЧАСЫ
+CLOSE|ТЕСНО
+CLR|СТЕР
+CLRSQ|СТЕРЕТЬ
+COLOR|ЦВЕТ
+COLR|ЦВЕТ
+CONFIRM|ПОДТВЕРДИТЬ
+CONTROL|КНОПКИ
+CONV|ВНУТРЬ
+COOK|СОБРАТЬ
+COOKED|СОБРАНО
+COUNT|СЧЁТ
+COUNT-IN|ОТСЧЁТ
+CPU|ЦП
+CREDITS|АВТОРЫ
+CRT|КРАТНО
+CRUSH|ХРУСТ
+CUT|СРЕЗ
+DAMP|ГЛУШ
+DEC|СПАД
+DEL|СТЕР
+DELETE|УДАЛИТЬ
+DELETE SONG ROW?|УДАЛИТЬ ЧАСТЬ ПЕСНИ?
+DELETED|УДАЛЕНО
+DEPTH|СИЛА
+DGTL|ЦИФР
+DIA3|ПО 3
+DIA7|ПО 4
+DIGITAL|ЦИФР
+DIM HI|ТУСКЛО
+DIM LO|ОЧЕНЬ ТУСКЛО
+DIMHW|П-Т
+DIMWH|Т-П
+DISPLAY|ЭКРАН
+DIST|ДРАЙВ
+DIV|ДОЛЯ
+DIV MAN|ВРУЧНУЮ
+DIVG|НАРУЖУ
+DLY|ЭХО
+DN|ВНИЗ
+DNUP|ВН-ВВ
+DOM7|СЕПТ
+DONE|ГОТОВО
+DOR|ДОРИЙ
+DRUM|УДАРНЫЕ
+DRY RUN OK|ПРОВЕРКА ПРОШЛА
+DST|ДРАЙВ
+DTUNE|ДЕТЮН
+EDIT|ИЗМЕНИТЬ
+EDIT 1|ЗВУК 1
+EDIT 2|ЗВУК 2
+EFFECTS|ЭФФЕКТЫ
+EMPTY SLOT|ПУСТОЕ МЕСТО
+END|КОНЕЦ
+ENG|ЗВУК
+ENGINE|ИСТОЧНИК
+ENUM|СПИСОК
+ENV|ХОД
+ENV DEST|КУДА ОГИБАЮЩАЯ
+ERASE|СТЕРЕТЬ
+ERASE ERROR|ОШИБКА УДАЛЕНИЯ
+ERASED|УДАЛЕНО
+ERASED (RAM)|УДАЛЕНО (ОЗУ)
+EVENT|МЕТКА
+EXPR|ПЕДАЛЬ
+FADE|СПАД
+FADER BANK|ГРУППА РУЧЕК
+FAILED|ОШИБКА
+FAV|ИЗБР
+FDBK|ПОВТОР
+FELUCCA CRASH|СБОЙ FELUCCA
+FILL|ВСЕ
+FILTER|ФИЛЬТР
+FIRST SLICE|ПЕРВЫЙ КУСОЧЕК
+FIXED|ФИКС
+FLAG|МЕТКА
+FLAT|РОВНО
+FLT|ФИЛЬТР
+FX|ЭФФЕКТ
+FX ALL OFF|ЭФФЕКТЫ ВЫКЛЮЧЕНЫ
+FX LATCH|ДЕРЖАТЬ ЭФФЕКТ
+GATE|ДЛИНА
+GLD|СЛАЙД
+GLIDE|СЛАЙД
+GLMOD|РЕЖИМ
+GLO|ОБЩЕЕ
+GLOBAL|ОБЩЕЕ
+GO|ПУСК
+GRAIN|ЗЁРНА
+GRAN|ЗЕРН
+GRID|СЕТКА
+HARDWARE CALIBRATION|ПРОВЕРКА УПРАВЛЕНИЯ
+HARM|ГАРМОН
+HATCL|ЗАКР
+HATOP|ОТКР
+HIGH|ВЕРХ
+HIT|УДАР
+HOLD|ДЕРЖИ
+HOME|ДОМОЙ
+HP|ВЕРХ
+Hz|Гц
+INIT|СБРОС
+INITIALIZE SOUND?|СБРОСИТЬ ЗВУК?
+INT|СВОЙ
+INV|НАОБОРОТ
+INV1|ОБР1
+INV2|ОБР2
+JOIN|СКЛЕИТЬ
+KEY|КЛАВ
+KEYS|КЛАВИШИ
+KEYS RECORD LIVE|ИГРАЙ ДЛЯ ЗАПИСИ
+KEYS WRITE STEPS|КЛАВИШИ ВПИСЫВАЮТ НОТЫ
+KICK|БОЧКА
+KNOB|РУЧКА
+KNOB ACCEL|УСКОРЕНИЕ РУЧЕК
+LANE|РЯД
+LANE KEYS RECORD|КЛАВИШИ ПИШУТ УДАРЫ
+LANES|РЯДЫ
+LANES 2|РЯДЫ 2
+LARGE|КРУПНО
+LAST|ПОСЛ
+LEAD|СОЛИСТ
+LEDS|ПОДСВЕТКА
+LEG|ЛЕГАТО
+LEN|ДЛИНА
+LET GO TO CANCEL|ОТПУСТИ ДЛЯ ОТМЕНЫ
+LEVEL|УРОВ
+LFO|ВОЛНА
+LFO DEST|КУДА КАЧАНИЕ
+LICENSES + SOURCE|ЛИЦЕНЗИИ И КОД
+LINE|ЛИНИИ
+LIST|СПИСОК
+LIST ALL TO ADD SOUNDS|ВЫБЕРИ ВСЕ ДЛЯ ДОБАВЛЕНИЯ
+LOAD|ЗАГРУЗИТЬ
+LOADED|ЗАГРУЖЕНО
+LOADER|ЗАГРУЗЧИК
+LOC|ЛОКРИЙ
+LOCK|ФИКС
+LOCK ADDED|ЗНАЧЕНИЕ ЗАКРЕПЛЕНО
+LOCKS CLEARED|ЗАКРЕПЛЕНИЯ УДАЛЕНЫ
+LOFI|ЛОФИ
+LOW|НИЗ
+LOWCUT|МЕНЬШЕ БАСА
+LP|НИЗ
+LVL|ГРОМК
+LYD|ЛИДИЙ
+MACROS|РУЧКИ
+MAJ|МАЖОР
+MAJ7|МАЖ7
+MASTER|ОБЩАЯ
+MEL|МЕЛОД
+MELODY|МЕЛОДИЯ
+MENU|МЕНЮ
+MID|СРЕД
+MIDI IN ->|MIDI ВХОД ->
+MIN|МИНОР
+MIN7|МИН7
+MIX|МИКС
+MIX PUT BACK|МИКС ВОЗВРАЩЁН
+MIXER|ГРОМКОСТИ
+MOD|МЕНЯТЬ
+MODE|РЕЖИМ
+MODW|МОД
+MONO|ОДИН
+MOVE|СДВИНУТЬ
+MPEN|МИН5
+MUTE|ТИХО
+Multi-engine synthesizer|Синтезатор разных звуков
+NAME|ИМЯ
+NAME FULL|ИМЯ ЗАПОЛНЕНО
+NEVER|НИКОГДА
+NO|НЕТ
+NO CHORDS ON KITS|НА УДАРНЫХ НЕТ АККОРДОВ
+NO FAVORITES|НЕТ ЛЮБИМЫХ
+NO LOCKS|НЕТ ЗАКРЕПЛЕНИЙ
+NO SAMPLE|НЕТ ЗАПИСИ
+NO WARRANTY|БЕЗ ГАРАНТИИ
+NOIS|ШУМ
+NOISE|ШУМ
+NOT SAVED|НЕ СОХРАНЕНО
+NOTE|НОТА
+NOTHING TO CLEAR|НЕЧЕГО СТИРАТЬ
+NOTHING TO COOK|НЕЧЕГО СОБИРАТЬ
+NOTHING TO DELETE|НЕЧЕГО УДАЛЯТЬ
+NOTHING TO UNDO|НЕЧЕГО ОТМЕНЯТЬ
+NOW A LOCK|ЗНАЧЕНИЕ ЗАКРЕПЛЕНО
+NOW AUTOMATION|ТЕПЕРЬ ДВИЖЕНИЕ
+No.|№
+OCT|ОКТ
+OCT- BACK|OCT- НАЗАД
+OCT- CANCEL|OCT- ОТМЕНА
+OFF|ВЫКЛ
+OFFBEAT|МЕЖДУ
+ON|ВКЛ
+ON / OFF|ВКЛ / ВЫКЛ
+ON ROOT|ОТ ГЛАВНОЙ
+ONE TAP, ONE CHARACTER|ОДНО НАЖАТИЕ - ОДНА БУКВА
+OP LEVEL|УРОВНИ ОП
+OPEN|ШИРЬ
+ORD|РЯД
+OVERWRITE|ЗАМЕНИТЬ
+OVERWRITE PROJECT A?|ЗАМЕНИТЬ ПРОЕКТ A?
+PACKAGE|ПАКЕТ
+PAD|ФОН
+PAGE|СТРАНИЦА
+PAN|ПАН
+PARAM|РУЧКА
+PAT|РИС
+PAT A x4 > B x1|РИС A x4 > B x1
+PATTERN|РИСУНОК
+PATTERN CLEARED|РИСУНОК УДАЛЁН
+PEN|МАЖ5
+PHAS|ФАЗА
+PHASE|ФАЗА
+PHRASES|ФРАЗЫ
+PHRY|ФРИГИЙ
+PHS|ФАЗА
+PHYS|СТРУН
+PICK A SLICE|ВЫБЕРИ КУСОЧЕК
+PINKY|МИЗИН
+PIT|ВЫСОТА
+PITCH|ВЫСОТА
+PLAY|ИГРАТЬ
+POLY|МНОГО
+POS|МЕСТО
+POW|КВИНТА
+PRESETS|ЗВУКИ
+PRESS|НАЖМИ
+PRIO|ПРИОР
+PROB|ШАНС
+PROJECT|ПРОЕКТ
+QNT|В ЛАД
+RAND|СЛУЧАЙ
+RANDOM|СЛУЧАЙНО
+RANDOM BEAT|СЛУЧАЙНЫЙ РИТМ
+RANDOM NOTES|СЛУЧАЙНЫЕ НОТЫ
+RATCH|ПОВТОР
+RATE|ТЕМП
+REC|ЗАПИСЬ
+REC PUT BACK|ЗАПИСЬ ВОЗВРАЩЕНА
+RECORDING|ЗАПИСЬ
+RECORDING STARTS AFTER 1|ЗАПИСЬ ПОСЛЕ ОТСЧЁТА
+REL|КОНЕЦ
+RENAME|НОВОЕ ИМЯ
+RENAMED|ИМЯ ИЗМЕНЕНО
+RENAMED (RAM)|ИМЯ ИЗМЕНЕНО (ОЗУ)
+REPEAT|ПОВТОР
+REPLACE T1 SEQUENCE?|ЗАМЕНИТЬ НОТЫ Т1?
+REPS|ПОВТОР
+REST|ПАУЗА
+RESTART|ЗАНОВО
+RESTART: CLK IS EXT|ЗАПУСК: ВНЕШНИЙ ТЕМП
+RESTORE LAST|ПОМНИТЬ ПЕСНЮ
+RESTORED|ВОССТАНОВЛЕНО
+REUSE|СНОВА
+REV|ЭХО
+REVERB|ОТЗВУК
+REVERSE|ОБРАТНО
+REVERSED|РАЗВЁРНУТО
+RIM|ОБОД
+RND|ШАНС
+ROOM|ЗАЛ
+ROOT|ТОН
+ROOT ONLY|ТОЛЬКО ГЛАВНАЯ
+ROT|КРУГ
+ROUT|КУДА
+ROW|РЯД
+ROW DELETED|РЯД УДАЛЁН
+S&H|СЛУЧАЙ
+SAMPLE|СЭМПЛ
+SAMPLE NOT FOUND|ЗАПИСЬ НЕ НАЙДЕНА
+SAMPLE TOO SHORT|ЗАПИСЬ СЛИШКОМ КОРОТКА
+SAVE|СОХРАНИТЬ
+SAVE ERROR|ОШИБКА СОХРАНЕНИЯ
+SAVE FORMAT ERROR|ОШИБКА ФОРМАТА
+SAVED|СОХРАНЕНО
+SAVED (RAM)|СОХРАНЕНО (ОЗУ)
+SAW|ПИЛА
+SCALE LEDS|ПОДСВЕТКА ЛАДА
+SCALE PUT BACK|ЛАД ВОЗВРАЩЁН
+SCL|ЛАД
+SCREEN OFF|ГАСИТЬ ЭКРАН
+SCROLL|ЛИСТАТЬ
+SEL|ВЫБОР
+SELECT|ВЫБОР
+SEQ|НОТЫ
+SEQUENCE CLEARED|НОТЫ УДАЛЕНЫ
+SEQUENCE PUT BACK|НОТЫ ВОЗВРАЩЕНЫ
+SET|ВЫБОР
+SETUP CANCELLED|НАСТРОЙКА ОТМЕНЕНА
+SHIFT|СДВИГ
+SHIFTED LEFT|СДВИНУТО ВЛЕВО
+SHIFTED RIGHT|СДВИНУТО ВПРАВО
+SHIMR|БЛЕСК
+SHP|ФОРМА
+SIN|СИНУС
+SIZE|РАЗМЕР
+SLCE|СЛАЙС
+SLCR|РЕЗКА
+SLD|СЛАЙД
+SLICE|СЛАЙС
+SLICE TOO SHORT|КУСОЧЕК СЛИШКОМ КОРОТОК
+SLICER|НАРЕЗКА
+SLICES|КУСОЧКИ
+SLOT|МЕСТО
+SMPL|СЭМПЛ
+SNAP|В ЛАД
+SNARE|МАЛЫЙ
+SOLO|СОЛО
+SONG|ПЕСНЯ
+SONG CLEARED|ПЕСНЯ УДАЛЕНА
+SONG PATTERN CHANGES|СМЕНА РИСУНКОВ ПЕСНИ
+SOUND|ЗВУК
+SOUND INIT|ЗВУК СБРОШЕН
+SPACE|ПУСТО
+SPEAKER EQ|ОКРАСКА ЗВУКА
+SPLIT|ДЕЛИТЬ
+SPRING|ПРУЖИНА
+SQR|КВАДР
+SRC|ОТКУДА
+SRC USR1-3 TO EDIT|ВЫБЕРИ USR1-3 ДЛЯ ПРАВКИ
+STEP|ШАГ
+STEP CLEARED|ШАГ УДАЛЁН
+STEPS|ШАГИ
+STOP|СТОП
+STOP FIRST|СНАЧАЛА ОСТАНОВИ
+STOP TO EDIT|ОСТАНОВИ ДЛЯ ПРАВКИ
+STOP TO RECORD|ОСТАНОВИ ДЛЯ ЗАПИСИ
+STOP TO SAVE|ОСТАНОВИ ДЛЯ СОХРАНЕНИЯ
+STOP TO UNDO|ОСТАНОВИ ДЛЯ ОТМЕНЫ
+STUT|ДРОБЬ
+STUTTER|ДРОБЬ
+STYLE|ВИД
+SUB|НИЗКИЙ
+SUS|ДЕРЖИ
+SUS4|СУС4
+SWG|СВИНГ
+SYNC|В ТАКТ
+SYSTEM|СИСТЕМА
+TAB|ВКЛАДКА
+TAP|СТУЧИ
+TAP AGAIN: NEXT|ЕЩЁ НАЖАТИЕ: ДАЛЬШЕ
+TAP AGAIN: NEXT LETTER|ЕЩЁ НАЖАТИЕ: ДРУГАЯ БУКВА
+TAP: CLK IS EXT|ТЕМП ЗАДАЁТСЯ СНАРУЖИ
+TEACH EACH BUTTON AND KNOB|ПРОВЕРЬ КНОПКИ И РУЧКИ
+THROW|БРОСОК
+THUMB|БОЛЬШ
+TIE|СВЯЗАТЬ
+TIME|ВРЕМЯ
+TOM|ТОМ
+TOOLS|ДЕЙСТВИЯ
+TRACK|ДОРОЖКА
+TRI|ТРЕУГ
+TRIO|ТРИО
+TRN|СДВИГ
+TUNE|СТРОЙ
+TURN RIGHT|ПОВЕРНИ ВПРАВО
+TURN TO PICK|ВЫБИРАЙ РУЧКОЙ
+TYPE|ВИД
+UNDO|ОТМЕНИТЬ
+UNDO/REDO|ОТМЕНА/ВОЗВРАТ
+UNI|ВМЕСТЕ
+UP|ВВЕРХ
+UP+8|ВВЕРХ+8
+UPDATE|ОБНОВЛЕНИЕ
+UPDATE CANCELLED|ОБНОВЛЕНИЕ ОТМЕНЕНО
+UPDATE MODE IN|ОБНОВЛЕНИЕ ЧЕРЕЗ
+UPDATING...|ОБНОВЛЕНИЕ...
+UPDN|ВВ-ВН
+USB LEVEL|ГРОМКОСТЬ USB
+USB SERIAL|USB КОНСОЛЬ
+USED|ЗАНЯТО
+USER|СВОИ
+VALUE|ЗНАЧЕНИЕ
+VCE|ГОЛОС
+VEL|СИЛА
+VIB|ВИБР
+VOCL|ГОЛОС
+VOIC|ВИД
+VOICE|ГОЛОС
+VOICE 2|ГОЛОС 2
+WAIT|ПОДОЖДИ
+WALK|ШАГОМ
+WAVE|ВОЛНА
+WHEEL|ОРГАН
+WHEL|ОРГАН
+WHITE|БЕЛЫЕ
+WHOLE|ТОНЫ
+YES|ДА
+MINUTE|МИН
+BAR|ТАКТ
+BARS|ТАКТА
+1 BAR|1 ТАКТ
+2 BARS|2 ТАКТА
+2BAR|2 ТАКТА
+4BAR|4 ТАКТА
+5 MIN|5 МИН
+15 MIN|15 МИН
+30 MIN|30 МИН
+60 MIN|60 МИН
+32 SLICES AT MOST|НЕ БОЛЕЕ 32 КУСОЧКОВ
+EMPTY|ПУСТО
+CLEARED|УДАЛЕНО
+EVERY 2ND|КАЖДЫЙ 2-Й
+EVERY 4TH|КАЖДЫЙ 4-Й
+EVERY STEP|КАЖДЫЙ ШАГ
+LEFT|ВЛЕВО
+SEQUENCE|НОТЫ
+QUICK|БЫСТРО
+GRAY|СЕРЫЙ
+GREY|СЕРЫЙ
+GREEN|ЗЕЛЁНЫЙ
+AMBER|ЯНТАРЬ
+ICE|ЛЁД
+VIOLET|ФИОЛЕТ
+ROSE|РОЗОВЫЙ
+PAPER|БУМАГА
+HI-CON|КОНТРАСТ
+NIGHT|НОЧЬ
+dB|дБ
+kHz|кГц
+ms|мс
+st|пт
+s|с
+with community|и сообщество
+Full notices in source:|Полные сведения в исходниках:
+Fonts and icons: their licences travel with the source and the release files.|Шрифты и значки: лицензии приложены к исходникам и сборке.
+DRV|ДРАЙВ
+ct|цт
+OSC|ВОЛНЫ
+KTR|КЛАВ
+RES|ЗВОН
+SOURCE|ОТКУДА
+DTN|ДЕТЮН
+PRIORITY|ПЕРВЫЙ
+ALG|СХЕМА
+ARCADE|АРКАДА
+BAS1|БАС1
+BAS2|БАС2
+BASS|БАС
+BELL TREE|ЗВОН ДЕРЕВА
+BEND|ИЗГИБ
+BITS|БИТЫ
+BODY|ТЕЛО
+BOW|СМЫЧ
+BOWED METAL|СМЫЧОК МЕТАЛЛ
+BP|ПОЛОСА
+BRASS|ТРУБЫ
+BREAK|БРЕЙК
+BRIT|ЯРКО
+BRITE|ЯРКО
+BRTH|ВДОХ
+BUZZ|ГУД
+CHAPL|ХРАМ
+CHIP|ЧИП
+CHIP CHOIR|ЧИП ХОР
+CHOIR AAH|ХОР ААА
+CLARI|КЛАРН
+CLAVE|КЛАВЕ
+CLOUD PAD|ОБЛАКО
+CONGA|КОНГА
+CONST|ПОСТ
+CRSH|ХРУСТ
+CYM|ТАРЕЛ
+DCAY|СПАД
+DCW|ИЗГИБ
+DCY|СПАД
+DECY|СПАД
+DENS|ГУСТО
+DRFT|ДРЕЙФ
+DRONE STRING|ГУДЯЩАЯ СТРУНА
+DRUM KIT|УДАРНАЯ УСТ
+DSIN|ДСИН
+DTUN|ДЕТЮН
+DUST|ПЫЛЬ
+DUTY|ШИРЬ
+EXC|УДАР
+EXCT|УДАР
+FAST|БЫСТР
+FAT BASS|ГУСТОЙ БАС
+FB|СВЯЗЬ
+FLUTE|ФЛЕЙТА
+FM BASS|ЧМ БАС
+FREQ|ЧАСТ
+FROZEN|ЗАСТЫЛО
+FULL|ПОЛН
+FULL ORGAN|ПОЛНЫЙ ОРГАН
+GLITCH|СБОЙ
+GOSPEL|ГОСПЕЛ
+GOSPL|ГОСП
+HAND DRUM|РУЧНОЙ БАРАБАН
+HARP|АРФА
+HOLLW|ПОЛЫЙ
+HOLW|ПОЛЫЙ
+IDX|СИЛА
+INT2|ИНТ2
+INT3|ИНТ3
+JAZZ PERC|ДЖАЗ УДАР
+KALIMBA|КАЛИМБА
+KIT|НАБОР
+LOOP|КРУГ
+MAN|РУЧН
+MARIMBA|МАРИМБА
+MDEC|СПАД
+MEG|ГРОМ
+MELLO|МЯГКО
+MEMB|МЕМБР
+META|МЕТА
+METAL|МЕТАЛЛ
+MLVL|УРОВ
+MODAL|РЕЗОН
+MODEL|МОДЕЛЬ
+MOTN|РУЧКИ
+MRAT|ТЕМП
+NOT|РЕЖЕКТ
+ONE|РАЗ
+OPS|ОПЕР
+ORGAN|ОРГАН
+ORGN|ОРГАН
+OWN|СВОЙ
+PATCH|ЗВУК
+PERC|УДАР
+PIANO|ПИАНО
+PLS|ИМП
+PLS3|ИМП3
+PLUCK|ЩИПОК
+PPT|ТОЧКА
+PTCH|ЗВУК
+PULSE LD|ИМП СОЛИСТ
+PUNCH|УДАР
+PW|ШИРЬ
+PWM|ШИМ
+PWM STR|ШИМ СТРУНЫ
+RAIN|ДОЖДЬ
+RAVE|РЕЙВ
+REED|ЯЗЫЧОК
+REG|ТИП
+RESO|ЗВОН
+RING|ЗВОН
+RING BELL|ЗВОНКИЙ КОЛОК
+RING3|ЗВОН3
+ROCK|РОК
+ROCK DRIVE|РОК ДРАЙВ
+ROTR|РОТОР
+ROUND|ОКРУГЛ
+RSAW|РПИЛА
+RTRI|РТРЕУГ
+RTRP|РТРАП
+SAW2|ПИЛА2
+SAW3|ПИЛА3
+SHIMMER|МЕРЦАНИЕ
+SINE|СИНУС
+SINE KEY|ЧИСТЫЙ ЗВОН
+SLOW|МЕДЛ
+SMOOT|ПЛАВНО
+SOFT FLUTE|НЕЖНАЯ ФЛЕЙТА
+SOFT PAD|МЯГКИЙ ФОН
+SPLS|СПИЛА
+SPRD|РАЗБР
+SPRY|БРЫЗГ
+STAIR|ЛЕСТН
+START|СТАРТ
+STD|ОБЫЧН
+STRC|СТРОЙ
+STRING|СТРУНА
+STRINGS|СТРУННЫЕ
+STRNG|СТРУН
+SUB BASS|НИЗКИЙ БАС
+SWP|ВЗМАХ
+SYMP|СОЗВУЧ
+SYNC3|ТАКТ3
+SYNCP|В ТАКТ
+TALK|РЕЧЬ
+TINE EP|ЭЛ ПИАНИНО
+TOMS|ТОМЫ
+TONE|ТОН
+TOP|ВЕРХ
+TOPS|ВЕРХИ
+TRI3|ТРЕУГ3
+TRK|ДОРОЖ
+VMOD|МОДУЛ
+VOWL|ГЛАСН
+VOWL2|ГЛАСН2
+VOX LEAD|ПОЮЩИЙ СОЛИСТ
+VOXA|ГОЛ-А
+VOXE|ГОЛ-Э
+VOXO|ГОЛ-О
+WAV#|ВОЛ№
+WAVE BASS|ВОЛНОВОЙ БАС
+WAVE2|ВОЛНА2
+WHISPER|ШЁПОТ
+WIND|ВЕТЕР
+WIRE|ПРОВОД
+WOW BASS|ВАУ БАС
+WRAM|ВОЛОЗУ
+1BIT|1БИТ
+4BIT|4БИТ
+8BIT|8БИТ
+2ND|2-Й
+3RD|3-Й
+4TH|4-Й
+5TH|5-Й
+7TH|7-Й
+2SLOW|2МЕДЛ
+3SLOW|3МЕДЛ
+2SOFT|2ТИХО
+3SOFT|3ТИХО
+3BAR|3ТАКТА
+BD|БЧ
+SD|МБ
+CH|ЗХ
+OH|ОХ
+CP|ХЛ
+CG|КГ
+CB|КЛ
+CL|КВ
+CY|ТР
+RS|ОБ
+TM|ТМ
+LATCH|ДЕРЖАТЬ
+TO RECORD|ДЛЯ ЗАПИСИ
+HOLD TO UNDO|ДЕРЖИ: ОТМЕНА
+IN-KEY CHORDS|АККОРДЫ ЛАДА
+ADD PATTERN|ДОБАВЬ РИСУНОК
+OP1 ENV|ОП1 ХОД
+OP2 ENV|ОП2 ХОД
+OP3 ENV|ОП3 ХОД
+OP4 ENV|ОП4 ХОД
+Fukiai icon font: MIT|Значки Fukiai: MIT
+CrispyZebra (PHASE waveforms), the DRUM voices, the Sample Pack: GPL-3.0|CrispyZebra (волны PHASE), ударные, набор звуков: GPL-3.0
+DRUM + own samples: GPL-3.0-only|Ударные и свои записи: GPL-3.0-only
+ENV ATK|АТАКА
+SPRIN|ПРУЖ
+ANALO|АНАЛОГ
+SAMPL|СЭМПЛ
+REPEA|ПОВТОР
+TECHNO|ТЕХНО
+Jan|янв
+Feb|фев
+Mar|мар
+Apr|апр
+May|май
+Jun|июн
+Jul|июл
+Aug|авг
+Sep|сен
+Oct|окт
+Nov|ноя
+Dec|дек

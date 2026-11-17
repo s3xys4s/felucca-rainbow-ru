@@ -115,7 +115,7 @@ OUT=build/host
 mkdir -p "$OUT"
 CC="${CC:-cc} -O1 -Wall -Wno-unused-function"
 fail=0
-run() { echo "== $1"; shift; "$@" || fail=1; }
+run() { echo "== $1"; title=$1; shift; "$@" || { rc=$?; echo "FAILED ($rc): $title"; fail=1; }; }
 
 $CC -o "$OUT/storage_test" tests/storage_test.c
 run "flash storage (A/B, torn writes)" "$OUT/storage_test"
@@ -218,7 +218,7 @@ if [ -f build/gen/felucca_tables.h ]; then
     $CC -O1 -w -Ibuild/gen -Ifirmware/src -o "$OUT/text_ref_test" tests/text_ref_test.c -lm
     run "text: pens, kerning and pixels equal the reference renderer" "$OUT/text_ref_test"
     if python3 -c "import PIL" 2>/dev/null; then
-        run "text spacing: glyph gaps against the font's own (16x supersampled), S M <= 0.25 px, L <= 0.5 px" \
+        run "text spacing: glyph gaps against the font's own (16x supersampled), bounded by the actual phase resolution" \
             python3 tests/text_spacing_test.py build/gen/ui_fonts.h
     fi
     $CC -O1 -w -Ibuild/gen -o "$OUT/settings_test" tests/settings_test.c
@@ -342,8 +342,10 @@ else
     run "ASan/UBSan fuzz: user sample slot headers -> scan -> SAMPLE / GRAIN / SLICE (1000, seed 17)" "$A/fuzz_smp" 1000 17
 fi
 
+TARGET_BUDGET=tests/target_budget.txt
+if [ "${KID_LANG:-}" = ru ]; then TARGET_BUDGET=tests/target_budget_rainbow.txt; fi
 run "regression: target cost of the render loops (pi32v2 disassembly)" python3 tests/target_budget.py \
-    build/felucca.dis tests/target_budget.txt
+    build/felucca.dis "$TARGET_BUDGET"
 
 run "installer CLI (fm1_install.py) against a simulated FM-1" python3 tests/install_test.py
 
@@ -366,4 +368,19 @@ else
         node web/emu/emu_test.mjs build/emu/felucca.wasm "$OUT/emu_native.f32"
 fi
 
+if [ "${KID_LANG:-}" = ru ]; then
+    if [ -n "${FELUCCA_ORIGINAL_DIS:-}" ]; then
+        run "Russian vs original Rainbow: all target DSP cost metrics unchanged" python3 tests/ru_target_compare.py "$FELUCCA_ORIGINAL_DIS" build/felucca.dis
+    fi
+    $CC -O1 -w -Ibuild/gen -Ifirmware/src -o "$OUT/ru_test" tests/ru_test.c -lm
+    run "Russian notes, glyphs, dictionary, names and chord layout" "$OUT/ru_test"
+    if command -v node >/dev/null 2>&1 && [ -f build/emu/felucca.wasm ]; then
+        mkdir -p build/kid_ru build/ru_screens
+        run "Rainbow Russian: every mode, buttons, knobs, all friends, saves" node web/emu/kid_test.mjs build/emu/felucca.wasm build/kid_ru
+        run "Russian: screenshots and all 12 semitone labels" node tests/ru_screens.mjs build/emu/felucca.wasm build/ru_screens
+        if [ -n "${FELUCCA_ORIGINAL_WASM:-}" ]; then
+            run "Original vs Russian audio, all 96 friends and 34 songs" node tests/ru_audio_compare.mjs "$FELUCCA_ORIGINAL_WASM" build/emu/felucca.wasm
+        fi
+    fi
+fi
 [ $fail -eq 0 ] && echo "ALL HOST TESTS PASSED" || { echo "HOST TESTS FAILED"; exit 1; }

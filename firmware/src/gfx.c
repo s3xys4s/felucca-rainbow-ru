@@ -26,6 +26,9 @@ typedef struct { uint16_t off; uint8_t w; const char *label; } kc_t;
 #include "ui_palettes.h"
 #include "ui_keycaps.h"                 /* KC_*: the keycaps / badges (tools/gen_aa_keycaps.py), KNOB_* arcs */
 #define ELLIPSIS '\x85'                 /* the ellipsis glyph of AF_S and AF_M */
+#ifdef UI_RUSSIAN
+#include "ui_ru.c"
+#endif
 
 /* host tests hook in here (layout lint, draw cost); nothing in the firmware */
 #ifndef GFX_HOOK_TEXT
@@ -509,6 +512,10 @@ static uint32_t fold(const aafont_t *f, uint32_t c) { return c >= 'a' && c <= 'z
 
 static int32_t text_w(const aafont_t *f, const char *s)
 {
+#ifdef UI_RUSSIAN
+    char ru[192];
+    s = ru_display(s, ru, sizeof ru);
+#endif
     int32_t pen = 0;
     uint32_t prev = 0;
     for (; *s; s++) {
@@ -523,6 +530,10 @@ static int32_t text_w(const aafont_t *f, const char *s)
 
 static int32_t text_run(int32_t x, int32_t y, const aafont_t *f, const char *s, const uint16_t *rv, int32_t *bb)
 {
+#ifdef UI_RUSSIAN
+    char ru[192];
+    s = ru_display(s, ru, sizeof ru);
+#endif
     int32_t pen = 0, err = 0, x0 = 0x7FFF, y0 = 0x7FFF, x1 = -0x7FFF, y1 = -0x7FFF;
     const int32_t step = 16 >> f->psh;
     uint32_t prev = 0;
@@ -578,6 +589,10 @@ static int32_t text_run(int32_t x, int32_t y, const aafont_t *f, const char *s, 
 static int32_t cv_text_flags(int32_t x, int32_t y, const aafont_t *f, const char *s, uint16_t fg, uint16_t bg,
                              uint32_t flags)
 {
+#ifdef UI_RUSSIAN
+    char ru[192];
+    s = ru_display(s, ru, sizeof ru);
+#endif
     int32_t b[4], pen = text_run(x, y, f, s, ramp(fg, bg), b);
     if (GFX_HOOKS && b[2] > b[0]) {
         int32_t y0 = b[1], y1 = b[3];
@@ -636,6 +651,10 @@ static int32_t cv_text_in(int32_t x0, int32_t y, int32_t w, const aafont_t *f, c
 /* s into d (n bytes), at most maxw px wide: never a smaller font, the end ellipsised. 1 = cut */
 static int text_fit(char *d, uint32_t n, const char *s, const aafont_t *f, int32_t maxw)
 {
+#ifdef UI_RUSSIAN
+    char ru[192];
+    s = ru_display(s, ru, sizeof ru);
+#endif
     uint32_t k = 0;
     while (s[k] && k + 1u < n) {
         d[k] = s[k];
