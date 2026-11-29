@@ -1,46 +1,33 @@
-# Публикация на GitHub
+# Сопровождение форка и выпусков
 
-Репозиторий подготовлен локально. Ветка — `main`; история исходного проекта
-и коммит русификации сохранены. Удалённый адрес не задан.
+Публичный репозиторий: [s3xys4s/felucca-rainbow-ru](https://github.com/s3xys4s/felucca-rainbow-ru).
+Он создан как настоящий GitHub-форк
+[Felucca Rainbow](https://github.com/joshbartlettband-web/felucca-rainbow).
+Основная публичная ветка — `main`.
 
-## Через GitHub Desktop
-
-1. Войдите в свой аккаунт GitHub Desktop.
-2. Выберите **File → Add local repository** и укажите папку этого репозитория.
-3. Нажмите **Publish repository**. Рекомендуемое имя: `felucca-rainbow-ru`.
-4. В описании можно написать: `Русская версия Felucca Rainbow для M-VAVE FM1`.
-5. Для открытого репозитория снимите **Keep this code private**, затем нажмите
-   **Publish Repository**.
-
-Порядок соответствует [инструкции GitHub](https://docs.github.com/en/desktop/adding-and-cloning-repositories/adding-an-existing-project-to-github-using-github-desktop?platform=windows).
-
-## Через Git
-
-Создайте на GitHub пустой репозиторий без README, лицензии и `.gitignore`.
-Скопируйте его HTTPS-адрес и выполните из локальной папки:
+## Получение исходников
 
 ```sh
-git remote add origin HTTPS_URL_ВАШЕГО_РЕПОЗИТОРИЯ
-git push -u origin main
-git push origin upstream-before-ru
+git clone https://github.com/s3xys4s/felucca-rainbow-ru.git
+cd felucca-rainbow-ru
+git remote add upstream https://github.com/joshbartlettband-web/felucca-rainbow.git
 ```
 
-Замените `HTTPS_URL_ВАШЕГО_РЕПОЗИТОРИЯ` адресом, показанным GitHub.
-Если публиковали через Desktop, адрес уже задан: достаточно отправить тег
-командой `git push origin upstream-before-ru`.
+Связь с оригиналом, закреплённая база и порядок проверки новых изменений
+описаны в [FORK.md](FORK.md).
 
-## Предварительный выпуск
+## Перед следующим выпуском
 
-После публикации откройте **Releases → Draft a new release**.
-Создайте тег `v1.1.5-ru.1-preview` на `main` и отметьте **Set as a pre-release**.
-Вставьте текст из [release/NOTES.md](../../release/NOTES.md).
-Приложите `release/felucca-rainbow-ru.fwsc` и `release/SHA256SUMS.txt`.
-Исходники и тексты лицензий остаются доступными в репозитории и архиве тега.
+1. Соберите прошивку по [BUILDING.md](BUILDING.md) и выполните нужные проверки.
+2. Обновите `.fwsc`, SHA-256, происхождение сборки и описание результатов.
+3. Убедитесь, что публичная ветка и публикуемые теги не содержат локальных материалов.
+   Отправляйте конкретную ветку и конкретный тег; не используйте `git push --all` или `--mirror`.
+4. Создайте выпуск GitHub с исходниками, прошивкой и контрольной суммой.
+   Сохраните пометку **pre-release**, пока не проведены аппаратные испытания.
 
-Это название предварительного выпуска; внутренняя версия исходной прошивки
-остаётся 1.1.5, идентификатор пакета — `FM-1_900`.
-Обозначение предварительного выпуска следует сохранять до аппаратных испытаний.
+Первый предварительный выпуск: `v1.1.5-ru.1-preview`.
+Внутренняя версия прошивки — 1.1.5, пакет — `FM-1_900`.
+Описание: [release/NOTES.md](../../release/NOTES.md).
 
-После отправки откройте вкладку Actions и дождитесь проверки **Russian localization**.
-Она проверяет готовый пакет и короткий набор тестов; не прошивает устройства
-и не публикует сайт. Автоматической загрузки в чужой репозиторий нет.
+GitHub Actions проверяет локализацию и готовый пакет, но не выполняет
+аппаратные испытания и не публикует обновления автоматически.
