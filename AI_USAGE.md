@@ -19,8 +19,9 @@
 ## Что это не подтверждает
 
 Использование ИИ и успешные автоматические проверки не означают, что каждая
-строка кода прошла независимый ручной аудит. Аппаратные испытания этой сборки
-не проводились. Конкретные выполненные проверки и их ограничения перечислены
+строка кода прошла независимый ручной аудит. 29.11.2026 пользователь подтвердил
+работу без проблем на настоящем FM1 старой ревизии. Конкретные выполненные
+проверки и их ограничения перечислены
 в [docs/ru/TESTING.md](docs/ru/TESTING.md).
 
 Ответственность за сопровождение форка остаётся у его владельца.
@@ -33,4 +34,6 @@ This is an **AI-generated / AI-assisted localization fork**. Its Russian
 translations, Cyrillic UI adaptations, additional tests and documentation were
 produced with OpenAI Codex from human instructions and feedback. This statement
 does not describe the development process of upstream Felucca or Rainbow.
-Automated tests passed, but this firmware has not been tested on physical FM1 hardware.
+Automated tests passed. On November 29, 2026, a user confirmed that the firmware
+works without problems on a physical FM1 of the older revision. This is a user
+report of successful use, not a comprehensive hardware qualification or rollback test.

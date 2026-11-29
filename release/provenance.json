@@ -10,7 +10,7 @@
     "sha256": "0bd39cc9b80cd6af482b2be91a1ebeb12e7b55ba395eff33e1256c7a3a6db402",
     "identity": "FM-1_900"
   },
-  "hardware_tested": false,
+  "hardware_tested": true,
   "device_flashing_performed": false,
   "source_hash_normalization": "CRLF to LF for text source files",
   "source_sha256": {
@@ -177,5 +177,16 @@
     "web/emu/kid_test.mjs": "abf084fafea8b8ef6439daf6d7a3c4249961ceaa8c2f487c273bd1f6aa2519b1",
     "web/emu/native_check.c": "894da7858e49f0923e5bdda4bd374bd250fa29cd143e4a7f2ae981bced012202",
     "web/emu/worklet.js": "dfd7d6cd149efc8110b563ee425da6506b534d6fc3d224b4b7b83d474a8d1a0e"
+  },
+  "device_flashing_performed_scope": "Automated preparation session: the assistant did not flash a device.",
+  "hardware_verification": {
+    "reported_on": "2026-11-29",
+    "source": "user report",
+    "device": "M-VAVE FM1",
+    "revision": "older revision, no logo below the display",
+    "result": "Tested on physical hardware and works without problems.",
+    "test_date": null,
+    "individual_feature_checklist": null,
+    "physical_stock_rollback_confirmed": false
   }
 }
